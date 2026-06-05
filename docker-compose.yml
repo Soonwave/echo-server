@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  udp-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    image: my-udp-server:v1
+    container_name: udp_echo_server_nf
+    ports:
+      - "8080:8080/udp"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 128M
+    volumes:
+      - vran_server_logs:/var/log/udp_server
+    networks:
+      - vran_private_net
+
+  udp-client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    image: my-udp-client:v1
+    container_name: udp_client_nf
+    depends_on:
+      - udp-server
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 128M
+    networks:
+      - vran_private_net
+
+volumes:
+  vran_server_logs:
+
+networks:
+  vran_private_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.5.0.0/16
