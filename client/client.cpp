@@ -18,7 +18,7 @@ int main() {
     servaddr.sin_family = AF_INET;
     servaddr.sin_port = htons(8080);
 
-    struct hostent *host = gethostbyname("udp_echo_server_nf");
+    struct hostent *host = gethostbyname("udp-echo-server-nf");
     if (host == nullptr) {
         std::cerr << "Cannot resolve server name" << std::endl;
         return 1;
